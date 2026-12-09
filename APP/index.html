@@ -1,0 +1,693 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e5f5fb">
+<meta name="description" content="Respaldos G&C. Catálogo oficial, diseños a medida y tecnología G&C SMART.">
+<title>Respaldos G&C | App</title>
+
+<style>
+:root {
+  --celeste: #dff3fb;
+  --azul: #1683ad;
+  --azul-oscuro: #123b50;
+  --amarillo: #ffda55;
+  --blanco: #ffffff;
+  --fondo: #f6fbfd;
+  --texto: #183b4b;
+  --gris: #718994;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+  padding-bottom: 85px;
+}
+
+header {
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid #e7f0f3;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: var(--azul-oscuro);
+}
+
+.logo small {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--gris);
+  margin-top: 4px;
+}
+
+main {
+  max-width: 760px;
+  margin: auto;
+  padding: 18px;
+}
+
+section {
+  display: none;
+}
+
+section.active {
+  display: block;
+}
+
+.hero {
+  background: linear-gradient(135deg, #dff3fb, #bde7f6);
+  padding: 30px 24px;
+  border-radius: 24px;
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: bold;
+  color: var(--azul);
+}
+
+h1 {
+  font-size: 34px;
+  line-height: 1.1;
+  margin: 15px 0;
+  color: var(--azul-oscuro);
+}
+
+.hero p {
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 340px;
+  color: #456b7a;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.btn {
+  display: inline-block;
+  border: none;
+  border-radius: 12px;
+  padding: 13px 18px;
+  background: var(--azul-oscuro);
+  color: white;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+.section-title {
+  font-size: 21px;
+  margin: 28px 0 15px;
+}
+
+.quick-menu {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.quick-menu button {
+  background: white;
+  border: 1px solid #e4eef2;
+  border-radius: 17px;
+  padding: 18px 8px;
+  color: var(--texto);
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.quick-menu span {
+  display: block;
+  font-size: 23px;
+  margin-bottom: 10px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+}
+
+.product {
+  background: white;
+  border-radius: 17px;
+  overflow: hidden;
+  border: 1px solid #e7eff2;
+}
+
+.product img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  background: var(--celeste);
+}
+
+.product-info {
+  padding: 13px;
+}
+
+.product-info h3 {
+  font-size: 15px;
+}
+
+.product-info p {
+  color: var(--gris);
+  font-size: 11px;
+  margin-top: 6px;
+}
+
+.product-info button {
+  background: var(--celeste);
+  color: var(--azul);
+  border: none;
+  border-radius: 9px;
+  padding: 9px 12px;
+  margin-top: 12px;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.smart-card {
+  margin-top: 24px;
+  padding: 25px;
+  background: var(--azul-oscuro);
+  color: white;
+  border-radius: 22px;
+}
+
+.smart-card h2 {
+  font-size: 27px;
+  margin: 12px 0;
+}
+
+.smart-card p {
+  color: #d5eaf2;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.smart-card .btn {
+  background: var(--amarillo);
+  color: var(--azul-oscuro);
+}
+
+.panel {
+  background: white;
+  padding: 20px;
+  border-radius: 18px;
+  border: 1px solid #e6eff2;
+  margin-top: 15px;
+}
+
+.panel p {
+  color: var(--gris);
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 8px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #dce9ee;
+  border-radius: 12px;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  border-top: 1px solid #e5eef1;
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 4px;
+  z-index: 20;
+}
+
+nav button {
+  border: none;
+  background: transparent;
+  color: #82969e;
+  font-size: 10px;
+  font-weight: bold;
+  padding: 5px;
+}
+
+nav button span {
+  display: block;
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+
+nav button.active {
+  color: var(--azul);
+}
+
+@media(min-width:600px) {
+  main {
+    padding: 28px;
+  }
+
+  .hero {
+    min-height: 320px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    RESPALDOS G&C
+    <small>DISEÑO · CONFORT · INNOVACIÓN</small>
+  </div>
+  <div>◉</div>
+</header>
+
+<main>
+
+<!-- INICIO -->
+<section id="inicio" class="active">
+
+  <div class="hero">
+    <div class="eyebrow">DISEÑO A MEDIDA</div>
+    <h1>Tu descanso.<br>Tu identidad.</h1>
+    <p>
+      Descubrí el universo Respaldos G&C.
+      Diseños exclusivos, fabricación propia
+      e innovación para tu dormitorio.
+    </p>
+    <button class="btn" onclick="ir('catalogo')">
+      EXPLORAR CATÁLOGO →
+    </button>
+  </div>
+
+  <h2 class="section-title">Descubrí G&C</h2>
+
+  <div class="quick-menu">
+    <button onclick="ir('catalogo')">
+      <span>▦</span>Catálogo
+    </button>
+    <button onclick="ir('outlet')">
+      <span>✦</span>Outlet
+    </button>
+    <button onclick="ir('smart')">
+      <span>⌁</span>G&C Smart
+    </button>
+  </div>
+
+  <div class="smart-card">
+    <div class="eyebrow" style="color:#ffda55">
+      INNOVACIÓN · DISEÑO · TECNOLOGÍA
+    </div>
+    <h2>G&C SMART</h2>
+    <p>
+      Tecnología integrada al respaldo.
+      Iluminación LED, conectividad y
+      experiencias inteligentes.
+    </p>
+    <button class="btn" onclick="ir('smart')">
+      DESCUBRIR SMART →
+    </button>
+  </div>
+
+  <div class="panel">
+    <h3>Tu respaldo tiene identidad.</h3>
+    <p>
+      Acercá tu teléfono al chip NFC de tu
+      respaldo para acceder a su ficha digital.
+    </p>
+    <button class="btn" onclick="ir('migs')">
+      MI G&C
+    </button>
+  </div>
+
+</section>
+
+<!-- PERSONALIZACIÓN -->
+<section id="personalizacion">
+
+  <div class="eyebrow">TU RESPALDO, A TU MANERA</div>
+  <h1>Personalizá cada detalle.</h1>
+
+  <div class="panel">
+    <h3>Géneros disponibles</h3>
+    <p>Elegí el tapizado que mejor represente tu estilo.</p>
+
+    <div class="chips">
+      <span class="chip">PANA</span>
+      <span class="chip">PANÉ PREMIUM</span>
+      <span class="chip">BUCLÉ</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Color a elección</h3>
+    <p>
+      Seleccioná el color de tu preferencia.
+      Consultanos por la carta de colores y disponibilidad.
+    </p>
+  </div>
+
+  <div class="panel">
+    <h3>Fabricación a medida</h3>
+    <p>
+      Fabricamos todas las medidas. Adaptamos el diseño
+      a las dimensiones de tu cama y tu dormitorio.
+    </p>
+  </div>
+
+</section>
+
+
+<!-- CATÁLOGO -->
+<section id="catalogo">
+
+  <div class="eyebrow">COLECCIÓN EXCLUSIVA</div>
+  <h1>Nuestros productos estrella.</h1>
+
+  <p style="font-size:13px;line-height:1.6;color:#718994;margin-bottom:20px">
+    Diseños propios, fabricación a medida y múltiples posibilidades
+    de personalización para crear tu respaldo ideal.
+  </p>
+
+  
+<div class="grid">
+
+  <article class="product">
+    <img src="/respaldos-con-gajos/canelon3.jpeg"
+         alt="Respaldo Canelón de Respaldos G&C"
+         loading="lazy">
+    <div class="product-info">
+      <h3>Respaldo Canelón</h3>
+      <p>Diseño de líneas verticales y gran personalidad.</p>
+      <button onclick="consultar('Respaldo Canelón')">CONSULTAR</button>
+    </div>
+  </article>
+
+  <article class="product">
+    <img src="/respaldos-nube/respaldo-con-gajos2.webp"
+         alt="Respaldo Nube de Respaldos G&C"
+         loading="lazy">
+    <div class="product-info">
+      <h3>Respaldo Nube</h3>
+      <p>Volúmenes suaves y diseño envolvente.</p>
+      <button onclick="consultar('Respaldo Nube')">CONSULTAR</button>
+    </div>
+  </article>
+
+  <article class="product">
+    <img src="/respaldos-con-gajos/respaldo_wall.webp"
+         alt="Respaldo Wall Premium G&C"
+         loading="lazy">
+    <div class="product-info">
+      <h3>Wall Premium</h3>
+      <p>Diseño modular y terminaciones personalizadas.</p>
+      <button onclick="consultar('Wall Premium')">CONSULTAR</button>
+    </div>
+  </article>
+
+  <article class="product">
+    <img src="/SMART/gc-smart-proyecto-completo.webp"
+         alt="Proyecto Wall inteligente de piso a techo G&C"
+         loading="lazy">
+    <div class="product-info">
+      <h3>Wall Piso a Techo</h3>
+      <p>Revestimientos integrales para transformar ambientes.</p>
+      <button onclick="consultar('Wall Piso a Techo')">CONSULTAR</button>
+    </div>
+  </article>
+
+  <article class="product">
+    <img src="/fractura/respaldo-cama-fractura-class.webp"
+         alt="Respaldo Fractura Class G&C"
+         loading="lazy">
+    <div class="product-info">
+      <h3>Fractura Class</h3>
+      <p>Geometría, diseño y personalidad.</p>
+      <button onclick="consultar('Fractura Class')">CONSULTAR</button>
+    </div>
+  </article>
+
+  <article class="product">
+    <img src="/fractura/respaldo-cama-fractura-curve.webp"
+         alt="Respaldo Fractura Curve G&C"
+         loading="lazy">
+    <div class="product-info">
+      <h3>Fractura Curve</h3>
+      <p>Composición contemporánea de formas curvas.</p>
+      <button onclick="consultar('Fractura Curve')">CONSULTAR</button>
+    </div>
+  </article>
+
+  <article class="product">
+    <img src="/clasico/clasico-queen.webp"
+         alt="Respaldo Clásico G&C"
+         loading="lazy">
+    <div class="product-info">
+      <h3>Respaldo Clásico</h3>
+      <p>Elegancia atemporal y líneas simples.</p>
+      <button onclick="consultar('Respaldo Clásico')">CONSULTAR</button>
+    </div>
+  </article>
+
+  <article class="product">
+    <img src="/clasico/clasico-funda.webp"
+         alt="Respaldo Clásico con Funda G&C"
+         loading="lazy">
+    <div class="product-info">
+      <h3>Clásico con Funda</h3>
+      <p>Practicidad y diseño con funda desmontable.</p>
+      <button onclick="consultar('Respaldo Clásico con Funda')">CONSULTAR</button>
+    </div>
+  </article>
+
+</div>
+
+
+  <div class="panel">
+    <h3>Fabricamos todas las medidas.</h3>
+    <p>
+      Cada proyecto se realiza a medida, adaptándose
+      al espacio y las necesidades de cada cliente.
+    </p>
+  </div>
+
+</section>
+
+<!-- PERSONALIZACIÓN -->
+<section id="personalizacion">
+
+  <div class="eyebrow">TU RESPALDO, A TU MANERA</div>
+  <h1>Personalizá cada detalle.</h1>
+
+  <div class="panel">
+    <h3>Géneros disponibles</h3>
+    <p>Elegí el tapizado que mejor represente tu estilo.</p>
+
+    <div class="chips">
+      <span class="chip">PANA</span>
+      <span class="chip">PANÉ PREMIUM</span>
+      <span class="chip">BUCLÉ</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Color a elección</h3>
+    <p>
+      Seleccioná el color de tu preferencia.
+      Consultanos por la carta de colores y disponibilidad.
+    </p>
+  </div>
+
+  <div class="panel">
+    <h3>Fabricación a medida</h3>
+    <p>
+      Fabricamos todas las medidas. Adaptamos el diseño
+      a las dimensiones de tu cama y tu dormitorio.
+    </p>
+  </div>
+
+</section>
+
+
+<!-- OUTLET -->
+<section id="outlet">
+  <div class="eyebrow">OPORTUNIDADES</div>
+  <h1>Outlet G&C</h1>
+  <div class="panel">
+    <h3>Diseños disponibles</h3>
+    <p>
+      Consultá por modelos en stock,
+      medidas disponibles y promociones vigentes.
+    </p>
+    <button class="btn" onclick="consultar('Outlet')">
+      CONSULTAR DISPONIBILIDAD
+    </button>
+  </div>
+</section>
+
+<!-- SMART -->
+<section id="smart">
+  <div class="eyebrow">INNOVACIÓN · DISEÑO · TECNOLOGÍA</div>
+  <h1>G&C SMART</h1>
+
+  <div class="smart-card">
+    <h2>El futuro del descanso.</h2>
+    <p>
+      Respaldos inteligentes con iluminación LED RGB,
+      tomacorrientes integrados, conectividad Bluetooth
+      y tecnología NFC.
+    </p>
+    <button class="btn" onclick="consultar('G&C SMART')">
+      CONSULTAR PROYECTO
+    </button>
+  </div>
+</section>
+
+<!-- MI G&C -->
+<section id="migs">
+  <div class="eyebrow">IDENTIDAD DIGITAL</div>
+  <h1>Mi G&C</h1>
+
+  <div class="panel">
+    <h3>Pasaporte digital</h3>
+    <p>
+      Esta sección identifica tu respaldo y permite
+      consultar su información y cuidados.
+    </p>
+
+    <input id="codigo" placeholder="Código de identificación">
+
+    <button class="btn" onclick="buscarCodigo()">
+      CONSULTAR MI RESPALDO
+    </button>
+
+    <p id="resultado"></p>
+  </div>
+
+  <div class="panel">
+    <h3>Cuidados del tapizado</h3>
+    <p>
+      Evitá productos abrasivos. Utilizá un paño
+      suave y respetá las recomendaciones específicas
+      del género de tu respaldo.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<nav>
+  <button class="active" onclick="ir('inicio',this)">
+    <span>⌂</span>INICIO
+  </button>
+  <button onclick="ir('catalogo',this)">
+    <span>▦</span>CATÁLOGO
+  </button>
+  <button onclick="ir('outlet',this)">
+    <span>✦</span>OUTLET
+  </button>
+  <button onclick="ir('smart',this)">
+    <span>⌁</span>SMART
+  </button>
+  <button onclick="ir('migs',this)">
+    <span>◉</span>MI G&C
+  </button>
+</nav>
+
+<script>
+function ir(id, boton) {
+  document.querySelectorAll('main section')
+    .forEach(s => s.classList.remove('active'));
+
+  document.getElementById(id).classList.add('active');
+
+  document.querySelectorAll('nav button')
+    .forEach(b => b.classList.remove('active'));
+
+  if (boton) boton.classList.add('active');
+
+  window.scrollTo(0, 0);
+}
+
+
+function consultar(modelo) {
+  const numero = '541130157350';
+
+  const mensaje =
+    'Hola, quiero consultar por ' + modelo +
+    ' de Respaldos G&C.';
+
+  const enlace =
+    'https://wa.me/' + numero +
+    '?text=' + encodeURIComponent(mensaje);
+
+  window.open(enlace, '_blank');
+}
+
+
+function buscarCodigo() {
+  const codigo = document.getElementById('codigo').value.trim();
+  const id = new URLSearchParams(location.search).get('id');
+  const resultado = document.getElementById('resultado');
+
+  if (!codigo) {
+    resultado.textContent = 'Ingresá tu código de identificación.';
+    return;
+  }
+
+  if (id && id.toLowerCase() === codigo.toLowerCase()) {
+    resultado.textContent =
+      'Código detectado: ' + id +
+      '. La ficha individual estará disponible cuando se carguen sus datos.';
+  } else {
+    resultado.textContent =
+      'No encontramos una ficha asociada a ese código.';
+  }
+}
+
+// Acceso automático desde una etiqueta NFC.
+const codigoNFC = new URLSearchParams(location.search).get('id');
+
+if (codigoNFC) {
+  ir('migs');
+  document.getElementById('codigo').value = codigoNFC;
+  buscarCodigo();
+}
+</script>
+
+</body>
+</html>
