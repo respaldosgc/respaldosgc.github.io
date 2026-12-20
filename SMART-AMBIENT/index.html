@@ -194,6 +194,101 @@
         scroll-behavior: auto !important;
       }
     }
+
+.review-box {
+  margin: 26px 0 0;
+  padding: 24px 26px;
+  border: 1px solid rgba(22, 217, 239, 0.3);
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(11, 28, 41, 0.85), rgba(6, 18, 28, 0.92));
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.review-box:hover {
+  border-color: rgba(22, 217, 239, 0.65);
+  box-shadow: 0 16px 40px rgba(0, 207, 229, 0.14);
+}
+
+.review-stars {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 10px;
+  color: #ffc857;
+  filter: drop-shadow(0 0 8px rgba(255, 200, 87, 0.45));
+}
+
+.review-stars svg {
+  width: 16px;
+  height: 16px;
+}
+
+.review-content h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  letter-spacing: 1.5px;
+  color: var(--white, #f4fbff);
+}
+
+.review-content h3 span {
+  color: var(--cyan, #16d9ef);
+}
+
+.review-content p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted, #a9bdc9);
+  line-height: 1.5;
+}
+
+.review-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 22px;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #16d9ef, #00a9c7);
+  color: #03131b;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.4px;
+  white-space: nowrap;
+  box-shadow: 0 0 22px rgba(22, 217, 239, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.review-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.review-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 32px rgba(22, 217, 239, 0.65);
+  filter: brightness(1.08);
+}
+
+@media (max-width: 680px) {
+  .review-box {
+    flex-direction: column;
+    text-align: center;
+    padding: 22px 20px;
+  }
+  .review-stars {
+    justify-content: center;
+  }
+  .review-btn {
+    width: 100%;
+  }
+} 
+    
+    
   </style>
 </head>
 <body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200 min-h-screen flex flex-col">
@@ -583,7 +678,26 @@
         </p>
       </div>
     </main>
-
+<section class="review-box" aria-label="Reseñas de clientes">
+  <div class="review-content">
+    <div class="review-stars" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    </div>
+    <h3>¿ESTÁS DISFRUTANDO TU <span>G&amp;C SMART</span>?</h3>
+    <p>Contanos cómo quedó en tu espacio y ayudá a otros a elegir su próximo respaldo.</p>
+  </div>
+  
+  <a class="review-btn" href="https://g.page/r/CSthqtFsJ7xmEAE/review" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+    </svg>
+    <span>DEJAR RESEÑA EN GOOGLE</span>
+  </a>
+</section>
     <!-- Footer -->
     <footer class="py-10 mt-6 border-t border-white/[0.06] text-center">
       <p class="text-[11px] tracking-[0.22em] text-slate-500 uppercase">
