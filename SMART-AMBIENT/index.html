@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#030712">
+  <meta name="description" content="G&C SMART AMBIENT. Elegí tu momento y disfrutá de experiencias sonoras para transformar tu espacio.">
+  <title>G&C SMART AMBIENT | Experiencia Smart de Lujo</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            display: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#030712',
+            deepnavy: '#07131e',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --ambient-color-1: rgba(6, 182, 212, 0.16);
+      --ambient-color-2: rgba(14, 165, 233, 0.12);
+    }
+
+    body {
+      background-color: #030712;
+      background-image: radial-gradient(circle at 50% 0%, #07131e 0%, #030712 65%);
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    /* Animated Aurora Mesh Background that reacts to card hover */
+    .aurora-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .aurora-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.75;
+      transition: background-color 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 1.2s ease-out;
+    }
+
+    .blob-1 {
+      width: 55vw;
+      height: 55vw;
+      max-width: 720px;
+      max-height: 720px;
+      top: -18%;
+      left: 10%;
+      background-color: var(--ambient-color-1);
+      animation: float-slow 16s ease-in-out infinite alternate;
+    }
+
+    .blob-2 {
+      width: 45vw;
+      height: 45vw;
+      max-width: 600px;
+      max-height: 600px;
+      bottom: -15%;
+      right: 5%;
+      background-color: var(--ambient-color-2);
+      animation: float-slow 20s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes float-slow {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(4%, 6%) scale(1.08); }
+    }
+
+    /* Subtle Tech Grid Overlay */
+    .tech-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, #000 30%, transparent 100%);
+    }
+
+    /* Card Glassmorphism & 3D Elevation */
+    .ambient-card {
+      position: relative;
+      background: rgba(10, 18, 30, 0.55);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.45s ease,
+                  box-shadow 0.45s ease,
+                  background-color 0.45s ease;
+    }
+
+    .ambient-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--card-accent);
+      box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.7),
+                  0 0 32px -6px var(--card-glow);
+      background: rgba(12, 22, 36, 0.75);
+    }
+
+    /* Ken Burns Zoom Transition on Images */
+    .card-img {
+      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+      filter: brightness(0.72) saturate(1.05);
+    }
+
+    .ambient-card:hover .card-img {
+      transform: scale(1.1);
+      filter: brightness(0.88) saturate(1.18);
+    }
+
+    /* Animated Equalizer Bars */
+    .eq-bar {
+      width: 3px;
+      border-radius: 999px;
+      background-color: var(--card-accent);
+      height: 5px;
+      transition: height 0.3s ease;
+    }
+
+    .ambient-card:hover .eq-bar:nth-child(1) { animation: eq-bounce 0.8s ease-in-out infinite; }
+    .ambient-card:hover .eq-bar:nth-child(2) { animation: eq-bounce 0.6s ease-in-out infinite 0.15s; }
+    .ambient-card:hover .eq-bar:nth-child(3) { animation: eq-bounce 0.9s ease-in-out infinite 0.3s; }
+    .ambient-card:hover .eq-bar:nth-child(4) { animation: eq-bounce 0.7s ease-in-out infinite 0.1s; }
+
+    @keyframes eq-bounce {
+      0%, 100% { height: 5px; }
+      50% { height: 18px; }
+    }
+
+    /* Glowing Divider Animation */
+    .glow-divider {
+      position: relative;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.6), transparent);
+      overflow: hidden;
+    }
+
+    .glow-divider::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -40%;
+      width: 40%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, #ffffff, transparent);
+      animation: shimmer 3.2s infinite ease-in-out;
+    }
+
+    @keyframes shimmer {
+      0% { left: -40%; }
+      100% { left: 100%; }
+    }
+
+    /* Active Filter Pill */
+    .filter-pill.active {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(34, 211, 238, 0.55);
+      color: #ffffff;
+      box-shadow: 0 0 20px -4px rgba(34, 211, 238, 0.35);
+    }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200 min-h-screen flex flex-col">
+
+  <!-- Dynamic Aurora Ambient Background -->
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="aurora-blob blob-1" id="blob-1"></div>
+    <div class="aurora-blob blob-2" id="blob-2"></div>
+  </div>
+  <div class="tech-grid" aria-hidden="true"></div>
+
+  <!-- Main Container -->
+  <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex-1 flex flex-col">
+
+    <!-- Smart Top Navigation Bar -->
+    <header class="py-6 flex items-center justify-between gap-4 border-b border-white/[0.06]">
+      <!-- Brand Monogram (Sleek SVG) -->
+      <a href="#" class="flex items-center gap-3.5 group">
+        <div class="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-slate-900 border border-cyan-400/30 flex items-center justify-center shadow-[0_0_24px_-6px_rgba(34,211,238,0.45)] group-hover:border-cyan-300/60 transition-colors">
+          <!-- Custom Minimal Geometric Monogram G&C -->
+          <svg class="w-6 h-6 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a9 9 0 1 0 9 9"/>
+            <path d="M12 7v5l3 3"/>
+            <circle cx="19" cy="5" r="2" class="fill-cyan-400 stroke-none"/>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-bold tracking-wider text-base sm:text-lg leading-none text-white">G&amp;C <span class="text-cyan-400">SMART</span></span>
+          <span class="text-[9px] sm:text-[10px] tracking-[0.28em] text-slate-400 mt-1 uppercase font-medium">Respaldos Ambient</span>
+        </div>
+      </a>
+
+      <!-- Live Status Pill -->
+      <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-white/[0.04] border border-white/[0.09] backdrop-blur-md">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-400"></span>
+        </span>
+        <span class="text-[10px] sm:text-[11px] font-medium tracking-[0.16em] text-slate-200 uppercase">
+          Sistema Activo <span class="hidden sm:inline text-slate-500 mx-1">·</span> <span class="hidden sm:inline text-cyan-300">Audio Espacial</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="flex-1">
+      <section class="relative pt-14 pb-12 sm:pt-20 sm:pb-16 text-center max-w-3xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/20 text-cyan-300 text-[10px] sm:text-[11px] font-semibold tracking-[0.28em] uppercase mb-6">
+          Innovación · Diseño · Bienestar
+        </div>
+
+        <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.02] text-white mb-5">
+          G&amp;C <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-sky-300 to-cyan-500 drop-shadow-[0_0_30px_rgba(34,211,238,0.28)]">SMART</span><br>
+          AMBIENT
+        </h1>
+
+        <p class="text-sm sm:text-base lg:text-lg text-slate-400 font-normal tracking-wide max-w-xl mx-auto leading-relaxed">
+          Elegí tu momento. Transformá tu dormitorio en un refugio sensorial con atmósferas diseñadas para tu descanso.
+        </p>
+
+        <!-- Animated Glowing Divider -->
+        <div class="glow-divider w-36 mx-auto mt-9"></div>
+      </section>
+
+      <!-- Section Header & Smart Mode Filter Strip -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
+        <div>
+          <h2 class="font-display text-xl sm:text-2xl font-bold tracking-wide text-white">
+            ¿Qué ambiente querés disfrutar?
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">
+            Tocá una experiencia para abrir tu playlist curada en Spotify.
+          </p>
+        </div>
+
+        <!-- Quick Interactive Filter Strip -->
+        <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filtrar ambientes">
+          <button type="button" data-filter="all" class="filter-pill active px-3.5 py-2 rounded-full text-[11px] font-medium tracking-wider uppercase border border-white/10 text-slate-300 hover:text-white transition-all cursor-pointer">
+            Todos
+          </button>
+          <button type="button" data-filter="relax" class="filter-pill px-3.5 py-2 rounded-full text-[11px] font-medium tracking-wider uppercase border border-white/10 text-slate-400 hover:text-white transition-all cursor-pointer">
+            Relax &amp; Sueño
+          </button>
+          <button type="button" data-filter="nature" class="filter-pill px-3.5 py-2 rounded-full text-[11px] font-medium tracking-wider uppercase border border-white/10 text-slate-400 hover:text-white transition-all cursor-pointer">
+            Naturaleza
+          </button>
+          <button type="button" data-filter="warm" class="filter-pill px-3.5 py-2 rounded-full text-[11px] font-medium tracking-wider uppercase border border-white/10 text-slate-400 hover:text-white transition-all cursor-pointer">
+            Calidez
+          </button>
+        </div>
+      </div>
+
+      <!-- Cards Grid (3 col desktop, 2 col tablet, 1 col mobile) -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="ambient-grid" aria-label="Experiencias sonoras">
+
+        <!-- 1. LLUVIA -->
+        <article class="ambient-card rounded-3xl overflow-hidden flex flex-col group"
+                 data-category="relax nature"
+                 data-aurora-1="rgba(34, 211, 238, 0.22)"
+                 data-aurora-2="rgba(14, 165, 233, 0.16)"
+                 style="--card-accent: #22d3ee; --card-glow: rgba(34, 211, 238, 0.28);">
+          <div class="relative h-52 w-full overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?auto=format&fit=crop&w=900&q=85"
+                 alt="Gotas de lluvia sobre un vidrio oscuro"
+                 onerror="this.src='https://placehold.co/900x600/071a2a/22d3ee?text=LLUVIA'"
+                 class="card-img w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0a121e] via-[#0a121e]/30 to-transparent"></div>
+
+            <!-- Floating Icon & Live Equalizer -->
+            <div class="absolute top-4 left-4 right-4 flex items-center justify-between">
+              <div class="w-11 h-11 rounded-2xl bg-black/45 backdrop-blur-md border border-white/15 flex items-center justify-center text-cyan-300 shadow-[0_0_20px_-4px_rgba(34,211,238,0.4)]">
+                <!-- Lucide-style Cloud Rain SVG -->
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/>
+                  <path d="M16 14v6"/>
+                  <path d="M8 14v6"/>
+                  <path d="M12 16v6"/>
+                </svg>
+              </div>
+              <div class="flex items-end gap-1 h-5 px-2.5 py-1 rounded-full bg-black/40 backdrop-blur-md border border-white/10" aria-hidden="true">
+                <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+              </div>
+            </div>
+
+            <span class="absolute bottom-3 left-5 text-[10px] font-semibold tracking-[0.26em] uppercase text-cyan-200/90">
+              Sonidos de la lluvia
+            </span>
+          </div>
+
+          <div class="p-6 pt-3 flex-1 flex flex-col">
+            <h3 class="font-display text-xl font-bold tracking-wide text-white mb-2">LLUVIA</h3>
+            <p class="text-sm text-slate-400 leading-relaxed mb-6 flex-1">
+              Gotas sobre el cristal, tormenta suave y una sensación profunda de calma.
+            </p>
+            <a href="https://open.spotify.com/playlist/37i9dQZF1DX8ymr6UES7vc"
+               target="_blank" rel="noopener"
+               class="inline-flex items-center justify-center gap-2.5 w-full py-3.5 px-4 rounded-2xl bg-cyan-400/15 hover:bg-cyan-400 text-cyan-200 hover:text-slate-950 border border-cyan-400/35 font-semibold text-xs tracking-[0.14em] uppercase transition-all duration-300">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              Escuchar en Spotify
+            </a>
+          </div>
+        </article>
+
+        <!-- 2. OCÉANO -->
+        <article class="ambient-card rounded-3xl overflow-hidden flex flex-col group"
+                 data-category="relax nature"
+                 data-aurora-1="rgba(14, 165, 233, 0.24)"
+                 data-aurora-2="rgba(45, 212, 191, 0.14)"
+                 style="--card-accent: #38bdf8; --card-glow: rgba(56, 189, 248, 0.28);">
+          <div class="relative h-52 w-full overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&w=900&q=85"
+                 alt="Olas del océano al atardecer"
+                 onerror="this.src='https://placehold.co/900x600/071b31/38bdf8?text=OCEANO'"
+                 class="card-img w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0a121e] via-[#0a121e]/30 to-transparent"></div>
+
+            <div class="absolute top-4 left-4 right-4 flex items-center justify-between">
+              <div class="w-11 h-11 rounded-2xl bg-black/45 backdrop-blur-md border border-white/15 flex items-center justify-center text-sky-300 shadow-[0_0_20px_-4px_rgba(56,189,248,0.4)]">
+                <!-- Lucide-style Waves SVG -->
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
+                  <path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
+                  <path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
+                </svg>
+              </div>
+              <div class="flex items-end gap-1 h-5 px-2.5 py-1 rounded-full bg-black/40 backdrop-blur-md border border-white/10" aria-hidden="true">
+                <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+              </div>
+            </div>
+
+            <span class="absolute bottom-3 left-5 text-[10px] font-semibold tracking-[0.26em] uppercase text-sky-200/90">
+              El ritmo del mar
+            </span>
+          </div>
+
+          <div class="p-6 pt-3 flex-1 flex flex-col">
+            <h3 class="font-display text-xl font-bold tracking-wide text-white mb-2">OCÉANO</h3>
+            <p class="text-sm text-slate-400 leading-relaxed mb-6 flex-1">
+              Olas constantes, brisa marina y el murmullo relajante del agua en movimiento.
+            </p>
+            <a href="https://open.spotify.com/playlist/37i9dQZF1DWV90ZWj21ygB"
+               target="_blank" rel="noopener"
+               class="inline-flex items-center justify-center gap-2.5 w-full py-3.5 px-4 rounded-2xl bg-sky-400/15 hover:bg-sky-400 text-sky-200 hover:text-slate-950 border border-sky-400/35 font-semibold text-xs tracking-[0.14em] uppercase transition-all duration-300">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              Escuchar en Spotify
+            </a>
+          </div>
+        </article>
+
+        <!-- 3. NATURALEZA -->
+        <article class="ambient-card rounded-3xl overflow-hidden flex flex-col group"
+                 data-category="nature"
+                 data-aurora-1="rgba(16, 185, 129, 0.22)"
+                 data-aurora-2="rgba(5, 150, 105, 0.14)"
+                 style="--card-accent: #10b981; --card-glow: rgba(16, 185, 129, 0.28);">
+          <div class="relative h-52 w-full overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=85"
+                 alt="Bosque de pinos con niebla matinal"
+                 onerror="this.src='https://placehold.co/900x600/071b17/10b981?text=NATURALEZA'"
+                 class="card-img w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0a121e] via-[#0a121e]/30 to-transparent"></div>
+
+            <div class="absolute top-4 left-4 right-4 flex items-center justify-between">
+              <div class="w-11 h-11 rounded-2xl bg-black/45 backdrop-blur-md border border-white/15 flex items-center justify-center text-emerald-300 shadow-[0_0_20px_-4px_rgba(16,185,129,0.4)]">
+                <!-- Lucide-style Trees SVG -->
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z"/>
+                  <path d="M7 16v6"/>
+                  <path d="M13 19v3"/>
+                  <path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"/>
+                </svg>
+              </div>
+              <div class="flex items-end gap-1 h-5 px-2.5 py-1 rounded-full bg-black/40 backdrop-blur-md border border-white/10" aria-hidden="true">
+                <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+              </div>
+            </div>
+
+            <span class="absolute bottom-3 left-5 text-[10px] font-semibold tracking-[0.26em] uppercase text-emerald-200/90">
+              Conectá con la naturaleza
+            </span>
+          </div>
+
+          <div class="p-6 pt-3 flex-1 flex flex-col">
+            <h3 class="font-display text-xl font-bold tracking-wide text-white mb-2">NATURALEZA</h3>
+            <p class="text-sm text-slate-400 leading-relaxed mb-6 flex-1">
+              Bosque sereno, canto de aves y frecuencias orgánicas para equilibrar tu mente.
+            </p>
+            <a href="https://open.spotify.com/playlist/37i9dQZF1DX4PP3DA4J0N8"
+               target="_blank" rel="noopener"
+               class="inline-flex items-center justify-center gap-2.5 w-full py-3.5 px-4 rounded-2xl bg-emerald-400/15 hover:bg-emerald-400 text-emerald-200 hover:text-slate-950 border border-emerald-400/35 font-semibold text-xs tracking-[0.14em] uppercase transition-all duration-300">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              Escuchar en Spotify
+            </a>
+          </div>
+        </article>
+
+        <!-- 4. CHIMENEA -->
+        <article class="ambient-card rounded-3xl overflow-hidden flex flex-col group"
+                 data-category="warm relax"
+                 data-aurora-1="rgba(245, 158, 11, 0.24)"
+                 data-aurora-2="rgba(234, 88, 12, 0.16)"
+                 style="--card-accent: #f59e0b; --card-glow: rgba(245, 158, 11, 0.3);">
+          <div class="relative h-52 w-full overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=900&q=85"
+                 alt="Fuego cálido de chimenea"
+                 onerror="this.src='https://placehold.co/900x600/26130f/f59e0b?text=CHIMENEA'"
+                 class="card-img w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0a121e] via-[#0a121e]/30 to-transparent"></div>
+
+            <div class="absolute top-4 left-4 right-4 flex items-center justify-between">
+              <div class="w-11 h-11 rounded-2xl bg-black/45 backdrop-blur-md border border-white/15 flex items-center justify-center text-amber-300 shadow-[0_0_20px_-4px_rgba(245,158,11,0.45)]">
+                <!-- Lucide-style Flame SVG -->
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+                </svg>
+              </div>
+              <div class="flex items-end gap-1 h-5 px-2.5 py-1 rounded-full bg-black/40 backdrop-blur-md border border-white/10" aria-hidden="true">
+                <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+              </div>
+            </div>
+
+            <span class="absolute bottom-3 left-5 text-[10px] font-semibold tracking-[0.26em] uppercase text-amber-200/90">
+              Calidez y confort
+            </span>
+          </div>
+
+          <div class="p-6 pt-3 flex-1 flex flex-col">
+            <h3 class="font-display text-xl font-bold tracking-wide text-white mb-2">CHIMENEA</h3>
+            <p class="text-sm text-slate-400 leading-relaxed mb-6 flex-1">
+              El crepitar envolvente del fuego encendido para crear un momento acogedor.
+            </p>
+            <a href="https://open.spotify.com/playlist/5br1xjcRWb2hYmUqErrlPP"
+               target="_blank" rel="noopener"
+               class="inline-flex items-center justify-center gap-2.5 w-full py-3.5 px-4 rounded-2xl bg-amber-400/15 hover:bg-amber-400 text-amber-200 hover:text-slate-950 border border-amber-400/35 font-semibold text-xs tracking-[0.14em] uppercase transition-all duration-300">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              Escuchar en Spotify
+            </a>
+          </div>
+        </article>
+
+        <!-- 5. NOCHE -->
+        <article class="ambient-card rounded-3xl overflow-hidden flex flex-col group"
+                 data-category="relax"
+                 data-aurora-1="rgba(129, 140, 248, 0.24)"
+                 data-aurora-2="rgba(139, 92, 246, 0.16)"
+                 style="--card-accent: #818cf8; --card-glow: rgba(129, 140, 248, 0.3);">
+          <div class="relative h-52 w-full overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=85"
+                 alt="Cielo nocturno estrellado sobre montañas"
+                 onerror="this.src='https://placehold.co/900x600/050b19/818cf8?text=NOCHE'"
+                 class="card-img w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0a121e] via-[#0a121e]/30 to-transparent"></div>
+
+            <div class="absolute top-4 left-4 right-4 flex items-center justify-between">
+              <div class="w-11 h-11 rounded-2xl bg-black/45 backdrop-blur-md border border-white/15 flex items-center justify-center text-indigo-300 shadow-[0_0_20px_-4px_rgba(129,140,248,0.45)]">
+                <!-- Lucide-style Moon Stars SVG -->
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                  <path d="M19 3v4"/>
+                  <path d="M21 5h-4"/>
+                </svg>
+              </div>
+              <div class="flex items-end gap-1 h-5 px-2.5 py-1 rounded-full bg-black/40 backdrop-blur-md border border-white/10" aria-hidden="true">
+                <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+              </div>
+            </div>
+
+            <span class="absolute bottom-3 left-5 text-[10px] font-semibold tracking-[0.26em] uppercase text-indigo-200/90">
+              Bajá el ritmo
+            </span>
+          </div>
+
+          <div class="p-6 pt-3 flex-1 flex flex-col">
+            <h3 class="font-display text-xl font-bold tracking-wide text-white mb-2">NOCHE</h3>
+            <p class="text-sm text-slate-400 leading-relaxed mb-6 flex-1">
+              Música ambiental profunda diseñada para desconectar y descansar mejor.
+            </p>
+            <a href="https://open.spotify.com/playlist/37i9dQZF1DWZd79rJ6a7lp"
+               target="_blank" rel="noopener"
+               class="inline-flex items-center justify-center gap-2.5 w-full py-3.5 px-4 rounded-2xl bg-indigo-400/15 hover:bg-indigo-400 text-indigo-200 hover:text-slate-950 border border-indigo-400/35 font-semibold text-xs tracking-[0.14em] uppercase transition-all duration-300">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              Escuchar en Spotify
+            </a>
+          </div>
+        </article>
+
+        <!-- 6. VIENTO -->
+        <article class="ambient-card rounded-3xl overflow-hidden flex flex-col group"
+                 data-category="nature"
+                 data-aurora-1="rgba(94, 234, 212, 0.2)"
+                 data-aurora-2="rgba(100, 116, 139, 0.18)"
+                 style="--card-accent: #5eead4; --card-glow: rgba(94, 234, 212, 0.26);">
+          <div class="relative h-52 w-full overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=85"
+                 alt="Brisa y viento suave sobre el horizonte"
+                 onerror="this.src='https://placehold.co/900x600/122b3b/5eead4?text=VIENTO'"
+                 class="card-img w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0a121e] via-[#0a121e]/30 to-transparent"></div>
+
+            <div class="absolute top-4 left-4 right-4 flex items-center justify-between">
+              <div class="w-11 h-11 rounded-2xl bg-black/45 backdrop-blur-md border border-white/15 flex items-center justify-center text-teal-200 shadow-[0_0_20px_-4px_rgba(94,234,212,0.4)]">
+                <!-- Lucide-style Wind SVG -->
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/>
+                  <path d="M9.6 4.6A2 2 0 1 1 11 8H2"/>
+                  <path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>
+                </svg>
+              </div>
+              <div class="flex items-end gap-1 h-5 px-2.5 py-1 rounded-full bg-black/40 backdrop-blur-md border border-white/10" aria-hidden="true">
+                <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+              </div>
+            </div>
+
+            <span class="absolute bottom-3 left-5 text-[10px] font-semibold tracking-[0.26em] uppercase text-teal-200/90">
+              La suavidad de la brisa
+            </span>
+          </div>
+
+          <div class="p-6 pt-3 flex-1 flex flex-col">
+            <h3 class="font-display text-xl font-bold tracking-wide text-white mb-2">VIENTO</h3>
+            <p class="text-sm text-slate-400 leading-relaxed mb-6 flex-1">
+              El murmullo del bosque y la brisa entre las hojas para renovar tu energía.
+            </p>
+            <a href="https://open.spotify.com/playlist/66U7IUu7joalazMWWT0zEJ"
+               target="_blank" rel="noopener"
+               class="inline-flex items-center justify-center gap-2.5 w-full py-3.5 px-4 rounded-2xl bg-teal-300/15 hover:bg-teal-300 text-teal-200 hover:text-slate-950 border border-teal-300/35 font-semibold text-xs tracking-[0.14em] uppercase transition-all duration-300">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              Escuchar en Spotify
+            </a>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- Disclaimer Note -->
+      <div class="mt-10 p-5 sm:p-6 rounded-2xl bg-white/[0.03] border border-white/[0.07] backdrop-blur-md flex flex-col sm:flex-row items-start sm:items-center gap-4">
+        <div class="w-10 h-10 shrink-0 rounded-xl bg-cyan-500/10 border border-cyan-400/20 flex items-center justify-center text-cyan-300">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 16v-4"/>
+            <path d="M12 8h.01"/>
+          </svg>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          <strong class="text-slate-200 font-semibold">Una experiencia para disfrutar a tu manera.</strong>
+          Seleccioná el ambiente y Spotify se abrirá en tu dispositivo. La reproducción y las funciones disponibles dependen de tu cuenta y de la aplicación de Spotify.
+        </p>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-10 mt-6 border-t border-white/[0.06] text-center">
+      <p class="text-[11px] tracking-[0.22em] text-slate-500 uppercase">
+        <strong class="text-cyan-400 font-semibold">G&amp;C SMART</strong> · DISEÑADO PARA DISFRUTAR · RESPALDOS G&amp;C ®
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- Interactive Script for Dynamic Aurora Shift & Smart Filters -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const root = document.documentElement;
+      const cards = document.querySelectorAll('.ambient-card');
+      const filterButtons = document.querySelectorAll('.filter-pill');
+
+      const defaultAurora1 = 'rgba(6, 182, 212, 0.16)';
+      const defaultAurora2 = 'rgba(14, 165, 233, 0.12)';
+
+      // Shift ambient aurora glow dynamically on card hover
+      cards.forEach(card => {
+        card.addEventListener('mouseenter', () => {
+          const c1 = card.dataset.aurora1 || defaultAurora1;
+          const c2 = card.dataset.aurora2 || defaultAurora2;
+          root.style.setProperty('--ambient-color-1', c1);
+          root.style.setProperty('--ambient-color-2', c2);
+        });
+
+        card.addEventListener('mouseleave', () => {
+          root.style.setProperty('--ambient-color-1', defaultAurora1);
+          root.style.setProperty('--ambient-color-2', defaultAurora2);
+        });
+      });
+
+      // Quick Filter Strip Logic
+      filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+
+          filterButtons.forEach(b => {
+            b.classList.remove('active');
+            b.classList.add('text-slate-400');
+          });
+          btn.classList.add('active');
+          btn.classList.remove('text-slate-400');
+
+          cards.forEach(card => {
+            const categories = (card.dataset.category || '').split(' ');
+            if (filter === 'all' || categories.includes(filter)) {
+              card.style.display = 'flex';
+              requestAnimationFrame(() => {
+                card.style.opacity = '1';
+                card.style.transform = 'scale(1)';
+              });
+            } else {
+              card.style.opacity = '0';
+              card.style.transform = 'scale(0.96)';
+              setTimeout(() => {
+                if (!btn.classList.contains('active')) return;
+                card.style.display = 'none';
+              }, 200);
+            }
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>
